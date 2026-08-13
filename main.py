@@ -30,7 +30,15 @@ def get_weather(city_name: str) -> dict | None:
         return None
     except Exception as err:
         print(f"An other error occurred: {err}")
-        return None
+
+def display_weather_report(data: dict) -> None:
+    city = data['name']
+    temperature = data['main']['temp']
+    humidity = data['main']['humidity']
+    
+    print(f"--- Weather Report for {city} ---")
+    print(f"Temperature: {temperature}")
+    print(f"Humidity: {humidity}%")
 
 # --- Test Code ---
 if __name__ == "__main__":
@@ -39,7 +47,7 @@ if __name__ == "__main__":
     weather_data = get_weather(city)
     
     if weather_data:
-        print("Success! Here is the raw data:")
-        print(weather_data)
+        
+        display_weather_report(weather_data)
     else:
         print("Failed to get weather data.")
