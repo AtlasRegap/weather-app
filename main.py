@@ -6,8 +6,6 @@ load_dotenv()
 
 api_key = os.getenv("API_KEY")
 
-print(f"My API Key is {api_key}")
-
 
 def get_weather(city_name: str) -> dict | None:
     """Fetches weather data for a given city from the OpenWeatherMap API."""
